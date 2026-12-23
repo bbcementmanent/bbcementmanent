@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B.B. CEMENTMAN ENTERPRISE</title>
+<meta name="claude:search" content="Website for B.B CEMENTMAN ENTERPRISE, a cement seller. Visitors see cement types beside a morphing picture and send an order on WhatsApp.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { ink: '#17233b', concrete: '#f6f6f4', signal: '#f5b800' },
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'Arial', 'sans-serif'] }
+    } }
+  }
+</script>
+<style>
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+/* To use your own photo, replace the url("data:...") below with url("site.jpg") */
+#hero{background:linear-gradient(90deg,rgba(15,23,42,.88),rgba(15,23,42,.35)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600'%3E%3Cpath fill='%23e8a15c' d='M0 0h1000v600H0z'/%3E%3Ccircle cx='760' cy='210' r='110' fill='%23ffd56b'/%3E%3Cg stroke='%2327344d' stroke-width='14' fill='none'%3E%3Cpath d='M560 500V220h300v280M660 220v280M760 220v280M550 320h320M550 410h320M550 220h320'/%3E%3Cpath d='M930 500V80M960 500V80M620 100h360M945 40L660 100M760 100v80'/%3E%3C/g%3E%3Cpath fill='%2317233b' d='M0 490h1000v110H0z'/%3E%3Cpath stroke='%23a9aca6' stroke-width='34' stroke-dasharray='70 8' d='M390 472h150M430 436h110M470 400h70'/%3E%3C/svg%3E") center/cover}
+#shape{transition:clip-path 1.2s cubic-bezier(.7,0,.3,1),background-color 1.2s}
+#face{transition:opacity .6s,filter .6s,transform .6s;background-size:cover;background-position:center}
+#face.out{opacity:0;filter:blur(12px);transform:scale(.8)}
+@media(prefers-reduced-motion:reduce){#shape,#face{transition:none}}
+</style>
+</head>
+<body class="bg-concrete font-sans text-ink antialiased dark:bg-slate-950 dark:text-slate-100">
+
+  <nav class="sticky top-0 z-20 border-b border-slate-500/20 bg-concrete/80 backdrop-blur-lg dark:bg-slate-950/80"><div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-sm font-semibold">
+    <b class="biz mr-auto text-base font-extrabold">B.B CEMENTMAN ENTERPRISE</b>
+    <a href="#products">Cement</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#order" class="rounded-full bg-signal px-5 py-2 text-ink">Order now</a>
+  </div></nav>
+
+  <main class="mx-auto max-w-6xl px-5">
+    <header id="hero" class="grid items-center gap-8 mt-6 min-h-[34rem] rounded-[2rem] px-6 py-16 shadow-2xl text-white md:grid-cols-[1.5fr_1fr] md:px-10">
+      <div>
+        <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">Cement delivered to your building site</h1>
+        <p class="my-6 max-w-md text-lg">Order a few bags or a full truckload. Tell us how many you need and where, and we’ll confirm the price and delivery time.</p>
+        <a href="#order" class="inline-block rounded-full bg-signal px-8 py-4 font-extrabold text-ink shadow-lg transition hover:-translate-y-1">Order cement</a>
+      </div>
+      <button id="pic" type="button" aria-label="Change cement picture" class="relative aspect-[3/4] w-56 justify-self-center text-ink"></button>
+    </header>
+
+    <section id="products" class="scroll-mt-20 py-16">
+      <h2 class="mb-8 text-3xl font-extrabold tracking-tight md:text-4xl">Choose your cement</h2>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-2xl font-extrabold">32.5R</h3><p>General building work such as block moulding, plastering and floor screeds.</p></div>
+        <div class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-2xl font-extrabold">42.5R</h3><p>Higher strength for columns, beams, slabs and other structural concrete.</p></div>
+        <div class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-2xl font-extrabold">Bulk orders</h3><p>For contractors and block factories. Ask for a quote based on your quantity and schedule.</p></div>
+      </div>
+    </section>
+
+    <section id="delivery" class="scroll-mt-20 py-16">
+      <h2 class="mb-8 text-3xl font-extrabold tracking-tight md:text-4xl">How delivery works</h2>
+      <ol class="grid gap-6 md:grid-cols-3">
+        <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">1. Send your order</h3><p>Use the form below or call us.</p></li>
+        <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">2. Confirm the price</h3><p>We tell you the total, including transport, before anything moves.</p></li>
+        <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">3. Receive your bags</h3><p>Count them and check their condition when they arrive.</p></li>
+      </ol>
+    </section>
+
+    <section id="order" class="scroll-mt-20 py-16">
+      <h2 class="mb-8 text-3xl font-extrabold tracking-tight md:text-4xl">Send your order on WhatsApp</h2>
+      <form id="f" class="grid gap-4 rounded-3xl bg-white p-8 text-ink shadow-xl ring-1 ring-slate-200 md:grid-cols-2">
+        <label class="grid gap-1 font-bold">Your name
+          <input name="n" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+        </label>
+        <label class="grid gap-1 font-bold">Cement type
+          <select name="t" class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+            <option>32.5R</option><option>42.5R</option><option>42.5R</option><option>MIX LOAD</option>
+          </select>
+        </label>
+        <label class="grid gap-1 font-bold">Number of bags
+          <input name="q" type="text" min="1" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+        </label>
+        <label class="grid gap-1 font-bold">Delivery location
+          <input name="l" required placeholder="Area and landmark" class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+        </label>
+        <button class="justify-self-start rounded-full bg-signal px-6 py-3 font-extrabold">Send order on WhatsApp</button>
+        <p id="msg" role="status" class="self-center"></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="h-6"></div>
+  <footer class="mx-auto mb-6 max-w-6xl rounded-3xl bg-ink px-8 py-10 text-white">
+    <b class="biz">B.B CEMENTMAN ENTERPRISE</b>
+    <p>Phone: <a id="ph" href="tel:0552063000" class="underline"></a><br>Location: <span id="loc"></span></p>
+  </footer>
+  <a href="https://wa.me/233593098715" target="_blank" rel="noopener" class="fixed bottom-0 right-4 z-30 mb-4 rounded-full bg-green-700 px-5 py-3 font-bold text-white shadow-xl">WhatsApp us</a>
+
+  <script>
+    // Edit these four lines
+    const NAME = "B.B. CEMENTMAN ENTERPRISE";
+    const PHONE = "0552063000";
+    const WHATSAPP = "233593098715"; // country code first, no + or spaces: 233XXXXXXXXX
+    const LOCATION = "Add your shop address";
+
+    document.querySelectorAll(".biz").forEach(el => el.textContent = NAME);
+    document.getElementById("ph").textContent = PHONE;
+    document.getElementById("loc").textContent = LOCATION;
+
+    document.getElementById("f").addEventListener("submit", e => {
+      e.preventDefault();
+      const msg = document.getElementById("msg");
+      if (!WHATSAPP) {
+        msg.textContent = "Ordering isn’t switched on yet: the shop’s WhatsApp number still needs to be added.";
+        return;
+      }
+      const d = new FormData(e.target);
+      const text = `Hello, I am ${d.get("n")}. I want ${d.get("q")} bags of cement (${d.get("t")}), delivered to ${d.get("l")}.`;
+      const a = document.createElement("a");
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.className = "underline font-bold";
+      a.textContent = "Tap to open WhatsApp and send";
+      msg.replaceChildren(a);
+    });
+    // To use your own photos, list them here, e.g. ["bag1.jpg", "bag2.jpg"]
+    const PHOTOS = [];
+    const SLIDES = [
+      ["32.5R", "50 kg bag", "#a9aca6", "polygon(8% 4%,50% 0%,92% 4%,96% 50%,92% 96%,50% 100%,8% 96%,4% 50%)"],
+      ["42.5R", "50 kg bag", "#f5b800", "polygon(25% 0%,75% 0%,100% 22%,100% 78%,75% 100%,25% 100%,0% 78%,0% 22%)"],
+      ["BULK", "orders", "#8fb3d9", "polygon(0% 18%,50% 6%,100% 18%,88% 52%,100% 88%,50% 98%,0% 88%,12% 52%)"]
+    ];
+    const pic = document.getElementById("pic");
+    pic.innerHTML = '<span id="shape" class="absolute inset-0"><span id="face" class="flex h-full flex-col items-center justify-center font-black"></span></span>';
+    const shape = document.getElementById("shape"), face = document.getElementById("face");
+    let i = 0, timer;
+    function draw() {
+      const [big, small, color, clip] = SLIDES[i % SLIDES.length];
+      shape.style.clipPath = clip;
+      shape.style.backgroundColor = color;
+      if (PHOTOS.length) face.style.backgroundImage = `url("${PHOTOS[i % PHOTOS.length]}")`;
+      else face.innerHTML = `<span>CEMENT</span><span class="text-6xl">${big}</span><span class="text-2xl">${small}</span>`;
+    }
+    function next() {
+      clearTimeout(timer);
+      face.classList.add("out");
+      i++;
+      shape.style.clipPath = SLIDES[i % SLIDES.length][3];
+      setTimeout(() => { draw(); face.classList.remove("out"); }, 600);
+      timer = setTimeout(next, 3500);
+    }
+    draw();
+    timer = setTimeout(next, 3500);
+    pic.addEventListener("click", next);
+  </script>
+</body>
+</html>
