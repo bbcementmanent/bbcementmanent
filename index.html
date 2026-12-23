@@ -97,11 +97,11 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
     const NAME = "B.B. CEMENTMAN ENTERPRISE";
     const PHONE = "0552063000";
     const WHATSAPP = "233593098715"; // country code first, no + or spaces: 233XXXXXXXXX
-    const EMAIL = "bbcementmanent@gmail.com";
+    const LOCATION = "Kasoa";
 
     document.querySelectorAll(".biz").forEach(el => el.textContent = NAME);
     document.getElementById("ph").textContent = PHONE;
-    document.getElementById("email").textContent = EMAIL;
+    document.getElementById("loc").textContent = LOCATION;
 
     document.getElementById("f").addEventListener("submit", e => {
       e.preventDefault();
