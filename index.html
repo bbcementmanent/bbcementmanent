@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>B.B. CEMENTMAN ENTERPRISE</title>
-<meta name="claude:search" content="Website for B.B CEMENTMAN ENTERPRISE, a cement seller. Visitors see cement types beside a morphing picture and send an order on WhatsApp.">
+<meta name="claude:search" content="Website for B.B CEMENTMAN ENTERPRISE, a cement seller. Visitors see cement types beside a changing picture, choose a brand and type, and send an order on WhatsApp.">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <script>
@@ -27,12 +27,22 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 </head>
 <body class="bg-concrete font-sans text-ink antialiased dark:bg-slate-950 dark:text-slate-100">
 
-  <nav class="sticky top-0 z-20 border-b border-slate-500/20 bg-concrete/80 backdrop-blur-lg dark:bg-slate-950/80"><div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-sm font-semibold">
-    <b class="biz mr-auto text-base font-extrabold">B.B CEMENTMAN ENTERPRISE</b>
-    <a href="#products">Cement</a>
-    <a href="#delivery">Delivery</a>
-    <a href="#order" class="rounded-full bg-signal px-5 py-2 text-ink">Order now</a>
-  </div></nav>
+  <nav class="sticky top-0 z-20 border-b border-slate-500/20 bg-concrete/80 backdrop-blur-lg dark:bg-slate-950/80">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center px-5 py-4 text-sm font-semibold">
+      <a href="#" class="mr-auto">
+        <img src="logo.png" alt="B.B Cementman Enterprise" class="h-12 w-auto">
+      </a>
+
+      <!-- Hamburger: shows on mobile only -->
+      <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" class="p-2 text-3xl leading-none md:hidden">☰</button>
+
+      <div id="menu" class="hidden w-full flex-col items-center gap-4 pt-4 md:flex md:w-auto md:flex-row md:gap-6 md:pt-0">
+        <a href="#products">Cement</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#order" class="rounded-full bg-signal px-5 py-2 text-ink">Order now</a>
+      </div>
+    </div>
+  </nav>
 
   <main class="mx-auto max-w-6xl px-5">
     <header id="hero" class="grid items-center gap-8 mt-6 min-h-[34rem] rounded-[2rem] px-6 py-16 shadow-2xl text-white md:grid-cols-[1.5fr_1fr] md:px-10">
@@ -56,7 +66,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
     <section id="delivery" class="scroll-mt-20 py-16">
       <h2 class="mb-8 text-3xl font-extrabold tracking-tight md:text-4xl">How delivery works</h2>
       <ol class="grid gap-6 md:grid-cols-3">
-        <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">1. Send your order</h3><p>Use the form below or call us.</p></li>
+        <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">1. Send your order</h3><p>Use the order form below.</p></li>
         <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">2. Confirm the price</h3><p>We tell you the total, including transport, before anything moves.</p></li>
         <li class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-2 hover:shadow-xl dark:bg-slate-900 dark:ring-slate-800"><h3 class="mb-3 text-xl font-extrabold">3. Receive your bags</h3><p>Count them and check their condition when they arrive.</p></li>
       </ol>
@@ -68,15 +78,25 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
         <label class="grid gap-1 font-bold">Your name
           <input name="n" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
         </label>
+        <label class="grid gap-1 font-bold">Cement brand
+          <select name="b" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+            <option value="">Select a brand</option>
+            <option>Primax</option>
+            <option>CIMCO</option>
+            <option>Ghacem</option>
+            <option>Bright</option>
+            <option>Star</option>
+          </select>
+        </label>
         <label class="grid gap-1 font-bold">Cement type
           <select name="t" class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
-            <option>32.5R</option><option>42.5R</option><option>42.5R</option><option>MIX LOAD</option>
+            <option>32.5R</option><option>42.5R</option><option>MIX LOAD</option>
           </select>
         </label>
         <label class="grid gap-1 font-bold">Number of bags
-          <input name="q" type="text" min="1" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
+          <input name="q" type="number" min="1" required class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
         </label>
-        <label class="grid gap-1 font-bold">Delivery location
+        <label class="grid gap-1 font-bold md:col-span-2">Delivery location
           <input name="l" required placeholder="Area and landmark" class="rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-normal focus:outline-none focus:ring-4 focus:ring-signal/50">
         </label>
         <button class="justify-self-start rounded-full bg-signal px-6 py-3 font-extrabold">Send order on WhatsApp</button>
@@ -86,9 +106,31 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   </main>
 
   <div class="h-6"></div>
-  <footer class="mx-auto mb-6 max-w-6xl rounded-3xl bg-ink px-8 py-10 text-white">
-    <b class="biz">B.B CEMENTMAN ENTERPRISE</b>
-    <p>Phone: <a id="ph" href="tel:0552063000" class="underline"></a><br>Location: <span id="loc"></span></p>
+  <footer class="mx-auto mb-6 grid max-w-6xl items-center gap-6 rounded-t-3xl bg-ink px-8 py-20 lg:px-20 text-center text-white md:grid-cols-3">
+    <!-- Left: logo and name -->
+    <div class="flex flex-col items-center gap-2 md:items-start md:text-left">
+      <img src="logo.png" alt="B.B Cementman Enterprise logo" class="h-16 text-2xl w-auto">
+      <b>Your Trusted Cement Supplier</b>
+    </div>
+
+    <!-- Middle: email -->
+    <form id="mail" class="flex w-full items-center rounded-full bg-white p-1 focus-within:ring-4 focus-within:ring-signal/50">
+      <input type="email" name="email" required placeholder="Your email address" aria-label="Your email address" class="w-full min-w-0 flex-1 bg-transparent px-4 py-2 text-ink focus:outline-none">
+      <button class="shrink-0 rounded-full bg-signal px-5 py-2 font-bold text-ink">Send</button>
+    </form>
+
+    <!-- Right: social media -->
+    <div class="flex justify-center gap-5 md:justify-end">
+      <a href="https://www.facebook.com/bbcementmanenterprise" target="_blank" rel="noopener">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/facebook.svg" alt="Facebook" class="h-7 w-7 invert">
+      </a>
+      <a href="https://www.tiktok.com/@bbcementmanenterprise?_r=1&_t=ZS-9CYQrYWluVT" target="_blank" rel="noopener">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/tiktok.svg" alt="TikTok" class="h-7 w-7 invert">
+      </a>
+      <a href="https://wa.me/233593098715" target="_blank" rel="noopener">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/whatsapp.svg" alt="WhatsApp" class="h-7 w-7 invert">
+      </a>
+    </div>
   </footer>
   <a href="https://wa.me/233593098715" target="_blank" rel="noopener" class="fixed bottom-0 right-4 z-30 mb-4 rounded-full bg-green-700 px-5 py-3 font-bold text-white shadow-xl">WhatsApp us</a>
 
@@ -97,11 +139,9 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
     const NAME = "B.B. CEMENTMAN ENTERPRISE";
     const PHONE = "0552063000";
     const WHATSAPP = "233593098715"; // country code first, no + or spaces: 233XXXXXXXXX
-    const LOCATION = "Kasoa";
+    const LOCATION = "Add your shop address";
 
     document.querySelectorAll(".biz").forEach(el => el.textContent = NAME);
-    document.getElementById("ph").textContent = PHONE;
-    document.getElementById("loc").textContent = LOCATION;
 
     document.getElementById("f").addEventListener("submit", e => {
       e.preventDefault();
@@ -111,7 +151,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
         return;
       }
       const d = new FormData(e.target);
-      const text = `Hello, I am ${d.get("n")}. I want ${d.get("q")} bags of cement (${d.get("t")}), delivered to ${d.get("l")}.`;
+      const text = `Hello, I am ${d.get("n")}. I want ${d.get("q")} bags of ${d.get("b")} cement (${d.get("t")}), delivered to ${d.get("l")}.`;
       const a = document.createElement("a");
       a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
       a.target = "_blank";
@@ -121,11 +161,11 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
       msg.replaceChildren(a);
     });
     // To use your own photos, list them here, e.g. ["bag1.jpg", "bag2.jpg"]
-    const PHOTOS = [];
+    const PHOTOS = ["primax.png", "cimco.png", "ghacem.png", "bright.png", "star.png"];
     const SLIDES = [
-      ["32.5R", "50 kg bag", "#a9aca6", "polygon(8% 4%,50% 0%,92% 4%,96% 50%,92% 96%,50% 100%,8% 96%,4% 50%)"],
-      ["42.5R", "50 kg bag", "#f5b800", "polygon(25% 0%,75% 0%,100% 22%,100% 78%,75% 100%,25% 100%,0% 78%,0% 22%)"],
-      ["BULK", "orders", "#8fb3d9", "polygon(0% 18%,50% 6%,100% 18%,88% 52%,100% 88%,50% 98%,0% 88%,12% 52%)"]
+      ["32.5R", "50 kg bag", "transparent"],
+      ["42.5R", "50 kg bag", "transparent"],
+      ["BULK", "orders", "transparent"]
     ];
     const pic = document.getElementById("pic");
     pic.innerHTML = '<span id="shape" class="absolute inset-0"><span id="face" class="flex h-full flex-col items-center justify-center font-black"></span></span>';
@@ -133,7 +173,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
     let i = 0, timer;
     function draw() {
       const [big, small, color, clip] = SLIDES[i % SLIDES.length];
-      shape.style.clipPath = clip;
+      shape.style.clipPath = clip || "none";
       shape.style.backgroundColor = color;
       if (PHOTOS.length) face.style.backgroundImage = `url("${PHOTOS[i % PHOTOS.length]}")`;
       else face.innerHTML = `<span>CEMENT</span><span class="text-6xl">${big}</span><span class="text-2xl">${small}</span>`;
@@ -142,13 +182,31 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
       clearTimeout(timer);
       face.classList.add("out");
       i++;
-      shape.style.clipPath = SLIDES[i % SLIDES.length][3];
       setTimeout(() => { draw(); face.classList.remove("out"); }, 600);
       timer = setTimeout(next, 3500);
     }
     draw();
     timer = setTimeout(next, 3500);
     pic.addEventListener("click", next);
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const menu = document.getElementById("menu");
+    function setMenu(open) {
+      menu.classList.toggle("hidden", !open);
+      menu.classList.toggle("flex", open);
+      menuBtn.textContent = open ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", open);
+    }
+    menuBtn.addEventListener("click", () => setMenu(menu.classList.contains("hidden")));
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    // Footer email: put your own address here
+    const MY_EMAIL = "bbcementmanent@gmail.com";
+    document.getElementById("mail").addEventListener("submit", e => {
+      e.preventDefault();
+      const from = new FormData(e.target).get("email");
+      const body = `Please contact me at ${from}`;
+      location.href = `mailto:${MY_EMAIL}?subject=Cement enquiry&body=${encodeURIComponent(body)}`;
+    });
   </script>
 </body>
 </html>
